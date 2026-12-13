@@ -15,6 +15,7 @@
     $("login-tab").classList.toggle("active", mode === "login");
     $("register-tab").classList.toggle("active", mode === "register");
     $("username-label").classList.toggle("hidden", mode !== "register");
+    $("phone-label").classList.toggle("hidden", mode !== "register");
     $("auth-submit").innerHTML = mode === "login" ? 'Войти <span>→</span>' : 'Создать аккаунт <span>→</span>';
     $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
     showMessage("auth-message", "");
@@ -36,7 +37,7 @@
 
   async function loadProfile() {
     const { data, error } = await state.supabase
-      .from("profiles").select("id, username").eq("id", state.user.id).maybeSingle();
+      .from("profiles").select("id, username, phone_number").eq("id", state.user.id).maybeSingle();
     if (error) throw error;
     if (data) return data;
     const fallback = "user_" + state.user.id.replaceAll("-", "").slice(0, 12);
@@ -50,7 +51,7 @@
     const list = $("user-list");
     list.innerHTML = '<div class="empty">Загрузка пользователей...</div>';
     const { data, error } = await state.supabase
-      .from("profiles").select("id, username").neq("id", state.user.id).order("username");
+      .from("profiles").select("id, username, phone_number").neq("id", state.user.id).order("username");
     if (error) {
       list.innerHTML = '<div class="empty error">Не удалось загрузить пользователей.</div>';
       console.error(error);
@@ -73,7 +74,7 @@
       const name = document.createElement("strong");
       name.textContent = person.username;
       const sub = document.createElement("small");
-      sub.textContent = "Открыть диалог";
+      sub.textContent = person.phone_number || "Номер не указан";
       info.append(name, sub);
       button.append(avatar, info);
       button.addEventListener("click", () => openChat(person));
@@ -86,6 +87,7 @@
     $("empty-chat").classList.add("hidden");
     $("active-chat").classList.remove("hidden");
     $("chat-name").textContent = person.username;
+    $("chat-phone").textContent = person.phone_number || "Номер не указан";
     $("chat-avatar").textContent = initials(person.username);
     await loadMessages();
     await loadUsers();
@@ -138,6 +140,8 @@
       state.profile = await loadProfile();
       $("self-name").textContent = state.profile.username;
       $("self-email").textContent = user.email || "";
+      $("self-phone").textContent = state.profile.phone_number || "Номер не указан";
+      $("settings-phone").value = state.profile.phone_number || "";
       $("self-avatar").textContent = initials(state.profile.username);
       $("settings-username").value = state.profile.username;
       showChat();
@@ -166,6 +170,7 @@
     $("settings-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const username = $("settings-username").value.trim();
+      const phone = $("settings-phone").value.trim();
       const save = $("settings-save");
       if (!username || username.length > 32) {
         showMessage("settings-message", "Укажи имя длиной от 1 до 32 символов. Разрешены любые символы.", "error");
@@ -176,13 +181,14 @@
       try {
         const { data, error } = await state.supabase
           .from("profiles")
-          .update({ username })
+          .update({ username, phone_number: phone || null })
           .eq("id", state.user.id)
-          .select("id, username")
+          .select("id, username, phone_number")
           .single();
         if (error) throw error;
         state.profile = data;
         $("self-name").textContent = data.username;
+        $("self-phone").textContent = data.phone_number || "Номер не указан";
         $("self-avatar").textContent = initials(data.username);
         if (state.peer?.id === state.user.id) state.peer.username = data.username;
         showMessage("settings-message", "Имя пользователя обновлено.", "success");
@@ -202,6 +208,7 @@
       const email = $("email").value.trim();
       const password = $("password").value;
       const username = $("username").value.trim();
+      const phone = $("phone-number").value.trim();
       const submit = $("auth-submit");
       submit.disabled = true;
       showMessage("auth-message", "Подключаемся...");
@@ -211,7 +218,7 @@
             throw new Error("Имя должно содержать от 1 до 32 символов. Разрешены любые символы.");
           }
           const { data, error } = await state.supabase.auth.signUp({
-            email, password, options: { data: { username } }
+            email, password, options: { data: { username, phone_number: phone } }
           });
           if (error) throw error;
           if (data.session) {
