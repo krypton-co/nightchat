@@ -34,6 +34,9 @@
           <label id="username-label" class="hidden">Имя пользователя
             <input id="username" autocomplete="username" maxlength="32" placeholder="Например, nightuser">
           </label>
+          <label id="phone-label" class="hidden">Номер телефона
+            <input id="phone-number" type="tel" autocomplete="tel" maxlength="24" placeholder="+31612345678">
+          </label>
           <label>Email
             <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
           </label>
@@ -55,7 +58,7 @@
         </div>
         <div class="self-card">
           <div class="avatar" id="self-avatar">N</div>
-          <div class="self-info"><strong id="self-name">Пользователь</strong><small id="self-email"></small></div>
+          <div class="self-info"><strong id="self-name">Пользователь</strong><small id="self-email"></small><small id="self-phone"></small></div>
           <button id="settings-toggle" class="logout-btn" type="button">Настройки</button>
           <button id="logout" class="logout-btn" type="button">Выйти</button>
         </div>
@@ -64,6 +67,9 @@
           <form id="settings-form">
             <label>Имя пользователя
               <input id="settings-username" maxlength="32" autocomplete="username" required>
+            </label>
+            <label>Номер телефона
+              <input id="settings-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+31612345678">
             </label>
             <button id="settings-save" class="primary-btn" type="submit">Сохранить имя</button>
             <p id="settings-message" class="message" aria-live="polite"></p>
@@ -81,7 +87,7 @@
         <div id="active-chat" class="active-chat hidden">
           <header class="conversation-head">
             <div class="avatar" id="chat-avatar">U</div>
-            <div><strong id="chat-name">Пользователь</strong><small><span class="status-dot"></span> NIGHTCHAT</small></div>
+            <div><strong id="chat-name">Пользователь</strong><small id="chat-phone">Номер не указан</small></div>
           </header>
           <div id="messages" class="messages"></div>
           <form id="send-form" class="composer">
