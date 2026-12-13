@@ -139,6 +139,7 @@
       $("self-name").textContent = state.profile.username;
       $("self-email").textContent = user.email || "";
       $("self-avatar").textContent = initials(state.profile.username);
+      $("settings-username").value = state.profile.username;
       showChat();
       await loadUsers();
       subscribeToMessages();
@@ -158,6 +159,43 @@
     $("login-tab").addEventListener("click", () => setMode("login"));
     $("register-tab").addEventListener("click", () => setMode("register"));
     $("refresh-users").addEventListener("click", loadUsers);
+    $("settings-toggle").addEventListener("click", () => {
+      $("profile-settings").classList.toggle("hidden");
+      $("settings-message").textContent = "";
+    });
+    $("settings-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const username = $("settings-username").value.trim();
+      const save = $("settings-save");
+      if (!/^[a-zA-Z0-9_]{3,32}$/.test(username)) {
+        showMessage("settings-message", "Имя: 3–32 символа, только латинские буквы, цифры и _.", "error");
+        return;
+      }
+      save.disabled = true;
+      showMessage("settings-message", "Сохраняем...");
+      try {
+        const { data, error } = await state.supabase
+          .from("profiles")
+          .update({ username })
+          .eq("id", state.user.id)
+          .select("id, username")
+          .single();
+        if (error) throw error;
+        state.profile = data;
+        $("self-name").textContent = data.username;
+        $("self-avatar").textContent = initials(data.username);
+        if (state.peer?.id === state.user.id) state.peer.username = data.username;
+        showMessage("settings-message", "Имя пользователя обновлено.", "success");
+        await loadUsers();
+      } catch (error) {
+        const message = error.code === "23505"
+          ? "Это имя уже занято."
+          : (error.message || "Не удалось сохранить имя.");
+        showMessage("settings-message", message, "error");
+      } finally {
+        save.disabled = false;
+      }
+    });
 
     $("auth-form").addEventListener("submit", async (event) => {
       event.preventDefault();
