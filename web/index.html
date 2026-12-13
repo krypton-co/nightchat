@@ -56,8 +56,19 @@
         <div class="self-card">
           <div class="avatar" id="self-avatar">N</div>
           <div class="self-info"><strong id="self-name">Пользователь</strong><small id="self-email"></small></div>
+          <button id="settings-toggle" class="logout-btn" type="button">Настройки</button>
           <button id="logout" class="logout-btn" type="button">Выйти</button>
         </div>
+        <section id="profile-settings" class="profile-settings hidden">
+          <div class="section-label">ПРОФИЛЬ</div>
+          <form id="settings-form">
+            <label>Имя пользователя
+              <input id="settings-username" maxlength="32" autocomplete="username" required>
+            </label>
+            <button id="settings-save" class="primary-btn" type="submit">Сохранить имя</button>
+            <p id="settings-message" class="message" aria-live="polite"></p>
+          </form>
+        </section>
         <div class="section-label">ПОЛЬЗОВАТЕЛИ</div>
         <div id="user-list" class="user-list"><div class="empty">Загрузка...</div></div>
       </aside>
