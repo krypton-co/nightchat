@@ -137,7 +137,7 @@
     try {
       state.profile = await loadProfile();
       $("self-name").textContent = state.profile.username;
-      $("self-email").textContent = user.phone || "";
+      $("self-email").textContent = user.email || "";
       $("self-avatar").textContent = initials(state.profile.username);
       showChat();
       await loadUsers();
@@ -161,7 +161,7 @@
 
     $("auth-form").addEventListener("submit", async (event) => {
       event.preventDefault();
-      const phone = $("phone").value.trim();
+      const email = $("email").value.trim();
       const password = $("password").value;
       const username = $("username").value.trim();
       const submit = $("auth-submit");
@@ -173,16 +173,16 @@
             throw new Error("Имя: 3–32 символа, только латинские буквы, цифры и _.");
           }
           const { data, error } = await state.supabase.auth.signUp({
-            phone, password, options: { data: { username } }
+            email, password, options: { data: { username } }
           });
           if (error) throw error;
           if (data.session) {
             await enterApp(data.user);
           } else {
-            showMessage("auth-message", "Аккаунт создан. Теперь можно войти по номеру телефона и паролю.", "success");
+            showMessage("auth-message", "Аккаунт создан. Проверь почту и подтверди адрес, если Supabase запросит подтверждение.", "success");
           }
         } else {
-          const { data, error } = await state.supabase.auth.signInWithPassword({ phone, password });
+          const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
           if (error) throw error;
           await enterApp(data.user);
         }
