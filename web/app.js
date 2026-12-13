@@ -167,8 +167,8 @@
       event.preventDefault();
       const username = $("settings-username").value.trim();
       const save = $("settings-save");
-      if (!/^[a-zA-Z0-9_]{3,32}$/.test(username)) {
-        showMessage("settings-message", "Имя: 3–32 символа, только латинские буквы, цифры и _.", "error");
+      if (!username || username.length > 32) {
+        showMessage("settings-message", "Укажи имя длиной от 1 до 32 символов. Разрешены любые символы.", "error");
         return;
       }
       save.disabled = true;
@@ -207,8 +207,8 @@
       showMessage("auth-message", "Подключаемся...");
       try {
         if (state.mode === "register") {
-          if (!/^[a-zA-Z0-9_]{3,32}$/.test(username)) {
-            throw new Error("Имя: 3–32 символа, только латинские буквы, цифры и _.");
+          if (!username || username.length > 32) {
+            throw new Error("Имя должно содержать от 1 до 32 символов. Разрешены любые символы.");
           }
           const { data, error } = await state.supabase.auth.signUp({
             email, password, options: { data: { username } }
