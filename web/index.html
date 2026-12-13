@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>NIGHTCHAT</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NIGHT<span class="accent">CHAT</span></span></a>
+      <div class="top-status"><span class="status-dot"></span> SECURE CONNECTION</div>
+    </header>
+
+    <section id="auth-view" class="auth-wrap">
+      <div class="hero">
+        <div class="eyebrow">PRIVATE MESSAGING PLATFORM</div>
+        <h1>Твоя связь.<br><span class="gradient">Твои правила.</span></h1>
+        <p>Общайся без лишнего шума. Один аккаунт — все твои устройства.</p>
+        <div class="hero-line"><span></span><span></span><span></span></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs">
+          <button class="tab active" id="login-tab" type="button">Войти</button>
+          <button class="tab" id="register-tab" type="button">Создать аккаунт</button>
+        </div>
+        <form id="auth-form">
+          <label id="username-label" class="hidden">Имя пользователя
+            <input id="username" autocomplete="username" maxlength="32" placeholder="Например, nightuser">
+          </label>
+          <label>Email
+            <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+          </label>
+          <label>Пароль
+            <input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Минимум 6 символов">
+          </label>
+          <button class="primary-btn" id="auth-submit" type="submit">Войти <span>→</span></button>
+          <p id="auth-message" class="message" aria-live="polite"></p>
+        </form>
+        <p class="fineprint">Используя NIGHTCHAT, не передавай никому пароль от аккаунта.</p>
+      </div>
+    </section>
+
+    <section id="chat-view" class="chat-layout hidden">
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div><div class="eyebrow">MESSENGER</div><h2>Сообщения</h2></div>
+          <button id="refresh-users" class="icon-btn" title="Обновить список" type="button">↻</button>
+        </div>
+        <div class="self-card">
+          <div class="avatar" id="self-avatar">N</div>
+          <div class="self-info"><strong id="self-name">Пользователь</strong><small id="self-email"></small></div>
+          <button id="logout" class="logout-btn" type="button">Выйти</button>
+        </div>
+        <div class="section-label">ПОЛЬЗОВАТЕЛИ</div>
+        <div id="user-list" class="user-list"><div class="empty">Загрузка...</div></div>
+      </aside>
+      <section class="conversation">
+        <div id="empty-chat" class="empty-chat">
+          <div class="orbit"><div class="orbit-core">N</div></div>
+          <h2>Выбери собеседника</h2>
+          <p>Найди пользователя слева, чтобы начать диалог.</p>
+        </div>
+        <div id="active-chat" class="active-chat hidden">
+          <header class="conversation-head">
+            <div class="avatar" id="chat-avatar">U</div>
+            <div><strong id="chat-name">Пользователь</strong><small><span class="status-dot"></span> NIGHTCHAT</small></div>
+          </header>
+          <div id="messages" class="messages"></div>
+          <form id="send-form" class="composer">
+            <input id="message-input" maxlength="4000" autocomplete="off" placeholder="Написать сообщение..." required>
+            <button class="send-btn" type="submit" aria-label="Отправить">➤</button>
+          </form>
+        </div>
+      </section>
+    </section>
+    <footer> NIGHTCHAT <span>•</span> EARLY ACCESS <span>•</span> 2026 </footer>
+  </main>
+</body>
+</html>
